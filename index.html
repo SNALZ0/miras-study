@@ -866,9 +866,10 @@ applyLanguage(SITE_LANG);
     art.style.setProperty('--moon-shift-x',(16-24*p).toFixed(1)+'px');
     art.style.setProperty('--moon-shift-y',(8-13*p).toFixed(1)+'px');
     art.style.setProperty('--moon-tilt',(2.4-2.4*p).toFixed(2)+'deg');
+    art.style.setProperty('--moon-tilt-y',(2-2*p).toFixed(2)+'deg');
     art.style.setProperty('--moon-tilt-x',(1.5-1.5*p).toFixed(2)+'deg');
   }
   let moonFrame=0;window.addEventListener('scroll',()=>{if(moonFrame)return;moonFrame=requestAnimationFrame(()=>{moonFrame=0;updateMoon()})},{passive:true});
-  addThemeButton();applyTheme(localStorage.getItem('mirasTheme')==='dark'?'dark':'light');addSubjectFilter();renderUrinaryCard();updateMoon();
+  let startTheme='light';try{startTheme=localStorage.getItem('mirasTheme')==='dark'?'dark':'light'}catch(e){}addThemeButton();applyTheme(startTheme);addSubjectFilter();renderUrinaryCard();updateMoon();
 })();</script></body></html>
 
