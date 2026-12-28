@@ -25,6 +25,7 @@
 <script src="miras-urinary-bank.js"></script>
 <script src="miras-urinary-extra.js"></script>
 <script src="miras-q-bank.js"></script>
+<script src="miras-q-en.js"></script>
 <script src="miras-q-extra-bank.js"></script>
 <script src="miras-urinary-flashcards.js"></script>
 <script>
@@ -312,6 +313,7 @@ addGroup('عدوى الجهاز التنفسي السفلي','L22–23: Lower Re
 
 
 BANK.push(...(window.MIRAS_URINARY_BANK||[]),...(window.MIRAS_URINARY_EXTRA_BANK||[]),...(window.MIRAS_Q_BANK||[]),...(window.MIRAS_Q_EXTRA_BANK||[]));
+if(window.MIRAS_Q_BANK&&window.MIRAS_Q_EN_ROWS)window.MIRAS_Q_BANK.forEach((q,i)=>{if(window.MIRAS_Q_EN_ROWS[i])q.en=window.MIRAS_Q_EN_ROWS[i];});
 
 const BANK_EN_ROWS = [
   ["What approximate bicarbonate-to-carbon dioxide ratio maintains blood pH at 7.4?","20:1","10:1","1:1","4:1","The 20-to-1 ratio is an approximate value in the Henderson–Hasselbalch equation."],
