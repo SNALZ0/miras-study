@@ -24,3 +24,34 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 @media(max-width:760px){.wrap{padding-inline:18px}.top{height:auto;min-height:62px;flex-wrap:wrap;gap:6px;padding:8px 0}.nav{overflow:auto;max-width:100%}.nav button{white-space:nowrap;padding:7px 11px}.hero{padding:34px 26px;min-height:300px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:1fr}.practice-setup{grid-template-columns:1fr}}
 @media(max-width:420px){.subject-grid{grid-template-columns:1fr}.hero h1{font-size:34px}.stat{padding:13px}}
 
+/* Moon and aurora home hero */
+#homePage .hero{position:relative;isolation:isolate;overflow:hidden;background:#061321;box-shadow:0 24px 60px rgba(6,20,39,.2)}
+#homePage .hero-art{position:absolute;z-index:0;inset:-7%;width:114%;height:114%;object-fit:cover;object-position:70% 25%;transform:translate3d(var(--moon-shift-x,0px),var(--moon-shift-y,0px),0) rotate(var(--moon-tilt,0deg)) scale(1.04);transform-origin:72% 48%;will-change:transform;pointer-events:none}
+#homePage .hero::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(4,10,20,.93) 0%,rgba(5,13,25,.79) 43%,rgba(5,13,25,.12) 100%);pointer-events:none}
+#homePage .hero>div{position:relative;z-index:2}
+.moon-signature{width:38px;height:38px;display:inline-block;object-fit:cover;object-position:86% 38%;border-radius:50%;vertical-align:middle;border:1px solid rgba(255,255,255,.4);box-shadow:0 4px 14px rgba(0,0,0,.2);margin-inline-end:8px}
+.footer-signature{display:inline-flex;align-items:center;gap:4px}
+.theme-toggle{border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:8px 12px;background:rgba(255,255,255,.72);color:var(--ink);font:inherit;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{background:#e8e8ed}
+.flash-toolbar{display:flex;justify-content:flex-end;margin:4px 0 12px}
+.flash-toolbar select{min-width:220px}
+
+/* Persistent dark appearance */
+body.dark-mode{color-scheme:dark;--ink:#f5f5f7;--muted:#a1a1aa;--line:#3a3a3c;--paper:#1c1c1e;--bg:#101114;--teal:#4da3ff;--teal2:#7bbcff;--navy:#f5f5f7;--mint:#17212b;--blue:#17212b;--gold:#2a2417;--red:#2b1a1a;--shadow:0 16px 40px rgba(0,0,0,.35);background:var(--bg);color:var(--ink)}
+body.dark-mode .top{background:rgba(20,20,22,.84);border-bottom-color:rgba(255,255,255,.1)}
+body.dark-mode .brand-icon{background:#f5f5f7;color:#111}
+body.dark-mode .nav button:hover,body.dark-mode .nav button.active{background:#303034;color:#fff}
+body.dark-mode .stat,body.dark-mode .subject,body.dark-mode .quick,body.dark-mode .panel,body.dark-mode .study-summary>div,body.dark-mode .subject-card,body.dark-mode .note-card,body.dark-mode .bank-item{background:#1c1c1e;color:var(--ink);border-color:#353539;box-shadow:0 5px 22px rgba(0,0,0,.16)}
+body.dark-mode .stat-icon,body.dark-mode .sub-icon,body.dark-mode .quick-icon{background:#242a33;color:#7bbcff}
+body.dark-mode .practice-setup select,body.dark-mode .bank-tools input,body.dark-mode .bank-tools select,body.dark-mode .select,body.dark-mode .search,body.dark-mode input,body.dark-mode select{background:#242427;color:var(--ink);border-color:#4a4a50}
+body.dark-mode .btn.ghost,body.dark-mode .secondary{background:#303034;color:#f5f5f7}
+body.dark-mode .answer-option,body.dark-mode .option{background:#242427;color:var(--ink);border-color:#414146}
+body.dark-mode .answer-option:hover,body.dark-mode .option:hover{background:#202a35;border-color:#4da3ff}
+body.dark-mode .bank-meta span{background:#172a3d;color:#9ecbff}
+body.dark-mode .footer{color:#a1a1aa;border-top-color:rgba(255,255,255,.1)}
+body.dark-mode .theme-toggle{background:#29292d;border-color:#48484d;color:#f5f5f7}
+body.dark-mode .theme-toggle:hover{background:#37373d}
+body.dark-mode .progress,body.dark-mode .progress-track{background:#333338}
+@media(max-width:760px){#homePage .hero-art{object-position:68% 24%}#homePage .hero::before{background:linear-gradient(90deg,rgba(4,10,20,.88),rgba(5,13,25,.58) 68%,rgba(5,13,25,.3))}.flash-toolbar select{width:100%}}
+@media(prefers-reduced-motion:reduce){#homePage .hero-art{transform:none!important;will-change:auto}html{scroll-behavior:auto}}
+
