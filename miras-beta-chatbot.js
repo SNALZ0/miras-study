@@ -50,6 +50,7 @@
     document.body.append(launcher,panel);
     const applyCopy=(ar)=>{
       const c=copy(ar);launcher.textContent=c.open+' · '+c.beta;
+      panel.dir=ar?'rtl':'ltr';launcher.dir=ar?'rtl':'ltr';log.dir=ar?'rtl':'ltr';document.getElementById('mirasChatInput').dir=ar?'rtl':'ltr';
       document.getElementById('mirasChatTitle').textContent=c.title;document.getElementById('mirasChatBeta').textContent=c.beta;document.getElementById('mirasChatSub').textContent=c.sub;
       document.getElementById('mirasChatInput').placeholder=c.placeholder;document.getElementById('mirasChatSend').textContent=c.send;
       document.getElementById('mirasChatClose').setAttribute('aria-label',c.close);document.getElementById('mirasChatStudy').textContent=c.study;
